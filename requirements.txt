@@ -1,0 +1,38 @@
+# LUMEA: Image-to-Image Translation with Dual Conditioning Diffusion
+# Install in this order for CUDA compatibility:
+#   pip install diffusers==0.32.2 transformers==4.51.3
+#   pip install controlnet-aux==0.0.9 peft==0.15.2
+#   pip install xformers==0.0.29.post3
+#   pip install scikit-image==0.25.2 lpips==0.1.4
+#   pip install wandb==0.19.11
+
+# Core diffusion stack
+diffusers==0.32.2
+transformers==4.51.3
+accelerate>=0.20.0
+controlnet-aux==0.0.9
+peft==0.15.2
+
+# VRAM optimization (memory-efficient attention for RTX 30xx)
+xformers==0.0.29.post3
+
+# Evaluation metrics
+scikit-image==0.25.2
+lpips==0.1.4
+
+# Experiment tracking (optional)
+wandb==0.19.11
+
+# Already present in environment — listed for reproducibility
+torch>=2.0.0
+torchvision>=0.15.0
+numpy>=1.24.0
+Pillow>=9.0.0
+PyYAML>=6.0
+opencv-python>=4.7.0
+scipy>=1.10.0
+matplotlib>=3.7.0
+tqdm>=4.65.0
+einops>=0.6.0
+huggingface_hub>=0.16.0
+requests>=2.28.0

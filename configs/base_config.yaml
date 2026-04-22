@@ -1,0 +1,40 @@
+# LUMEA Base Configuration
+# Static settings: model IDs, hardware, paths.
+# Do not modify unless changing the base model or hardware target.
+
+project:
+  name: "lumea"
+  seed: 42
+  results_dir: "results"
+  checkpoint_dir: "checkpoints"
+
+model:
+  base_model_id: "runwayml/stable-diffusion-v1-5"
+  controlnet_model_id: "lllyasviel/sd-controlnet-canny"
+  use_xformers: true
+  use_fp16: true
+
+data:
+  dataset_name: "edges2shoes"
+  data_root: "data/edges2shoes"
+  image_size: 512
+  condition_image_size: 512
+  # Which side of the side-by-side pix2pix image is the condition (edge map)
+  condition_side: "left"
+
+hardware:
+  device: "cuda"
+  vram_gb: 12
+  # Ampere (RTX 30xx) TF32 optimization — slightly lower precision, higher throughput
+  allow_tf32: true
+
+clip:
+  model_id: "openai/clip-vit-base-patch32"
+  use_for_auto_prompt: true
+  # Zero-shot descriptor vocabulary for shoe domain
+  shoe_descriptors:
+    styles: ["sneaker", "boot", "sandal", "heel", "loafer", "oxford", "moccasin", "flat", "wedge", "slipper"]
+    colors: ["red", "blue", "black", "white", "brown", "grey", "pink", "green", "yellow", "orange", "beige", "navy"]
+    materials: ["leather", "suede", "canvas", "rubber", "fabric", "mesh", "patent leather", "velvet"]
+    attributes: ["casual", "formal", "athletic", "running", "high-top", "ankle", "platform", "lace-up"]
+  prompt_template: "a photo of a {attrs} shoe, high quality, realistic, white background"

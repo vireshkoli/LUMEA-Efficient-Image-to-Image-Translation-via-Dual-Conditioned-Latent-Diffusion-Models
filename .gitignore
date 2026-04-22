@@ -1,0 +1,7 @@
+checkpoints/
+results/
+data/edges2shoes
+__pycache__/
+*.pyc
+*.pt
+*.safetensors

@@ -1,0 +1,58 @@
+# LUMEA Training Configuration
+# All mutable hyperparameters. Adjust these for your experiment.
+
+training:
+  num_epochs: 10
+  batch_size: 1
+  gradient_accumulation_steps: 4
+  learning_rate: 1.0e-5
+  lr_scheduler: "cosine"          # "cosine" | "constant" | "constant_with_warmup"
+  lr_warmup_steps: 100
+  weight_decay: 0.01
+  max_grad_norm: 1.0
+
+  # Limit training samples for a quick demo run.
+  # Set to null to use the full dataset (~49825 images).
+  # 500 samples x 5 epochs ≈ 2.8 hrs on RTX 3060.
+  # 2000 samples x 10 epochs ≈ 22 hrs for final results.
+  max_train_samples: 500
+
+  # Loss weights
+  latent_mse_weight: 1.0
+  # Perceptual loss applied at validation only (decoding every train step is too slow).
+  # Set to 0 to disable.
+  perceptual_loss_weight: 0.1
+
+  # Noise schedule
+  num_train_timesteps: 1000
+  # noise_offset improves generation of dark/light extremes
+  noise_offset: 0.1
+
+  # Checkpointing
+  save_every_n_steps: 500
+  validate_every_n_steps: 250
+  keep_last_n_checkpoints: 3
+
+  # Logging: "wandb" | "tensorboard" | null
+  log_with: null
+  log_every_n_steps: 50
+
+inference:
+  num_inference_steps: 20
+  guidance_scale: 7.5
+  controlnet_conditioning_scale: 1.0
+  # Scale for the TextResidualFusionLayer contribution (0 = baseline, 0.8 = novel)
+  dual_text_weight: 0.8
+
+  # Text prompts used in dual-conditioning mode
+  default_text_prompt: "a photo of a shoe, high quality, realistic, white background"
+  negative_prompt: "blurry, low quality, distorted, cartoon, drawing, sketch, watermark"
+
+  # Canny edge detection thresholds for converting arbitrary photos to conditions
+  canny_low_threshold: 100
+  canny_high_threshold: 200
+
+dataloader:
+  num_workers: 2        # Windows multiprocessing limit; use 2 not 4
+  pin_memory: true
+  prefetch_factor: 2
